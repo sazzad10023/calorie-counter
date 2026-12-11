@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Hello, {{ profile.name }}</h2>
+<p>Today: {{ today }}</p>
+
+<div class="row text-center mb-3">
+    <div class="col-md-4 mb-2">
+        <div class="card">
+            <div class="card-body">
+                <h6>Your BMR</h6>
+                <h3>{{ bmr }}</h3>
+                <small class="text-muted">calories at rest</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card">
+            <div class="card-body">
+                <h6>Calories you need</h6>
+                <h3>{{ needed }}</h3>
+                <small class="text-muted">per day</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-2">
+        <div class="card">
+            <div class="card-body">
+                <h6>Calories consumed today</h6>
+                <h3>{{ consumed }}</h3>
+                <small class="text-muted">{{ message }}</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="progress mb-4">
+    <div class="progress-bar" style="width: {{ percent }}%">{{ percent }}%</div>
+</div>
+
+<div class="d-flex justify-content-between mb-2">
+    <h4>What I eat today</h4>
+    <a href="{% url 'add_food' %}" class="btn btn-primary">+ Add Food</a>
+</div>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Item</th>
+        <th>Calories</th>
+        <th></th>
+    </tr>
+    {% for entry in entries %}
+    <tr>
+        <td>{{ entry.item_name }}</td>
+        <td>{{ entry.calories }}</td>
+        <td>
+            <form method="post" action="{% url 'delete_food' entry.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-danger"
+                        onclick="return confirm('Delete this item?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">You have not added any food today.</td></tr>
+    {% endfor %}
+</table>
+
+<div class="card mt-4">
+    <div class="card-header">Weight guidelines</div>
+    <div class="card-body">
+        <p>To <b>lose weight</b> slowly: eat about <b>{{ lose }}</b> calories a day.</p>
+        <p>To <b>keep your weight</b>: eat about <b>{{ needed }}</b> calories a day.</p>
+        <p>To <b>gain weight</b>: eat about <b>{{ gain }}</b> calories a day.</p>
+        <small class="text-muted">These are general guidelines, not medical advice.</small>
+    </div>
+</div>
+{% endblock %}
+
+
+<!-- {% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Hello, {{ profile.name }}</h2>
+<p>Today: {{ today }}</p>
+
+<h3>Your BMR: {{ bmr }}</h3>
+<p>Calories at rest</p>
+
+<h3>Calories you need: {{ needed }}</h3>
+<p>Per day</p>
+
+<h3>Calories consumed today: {{ consumed }}</h3>
+<p>{{ message }}</p>
+
+<h4>Progress: {{ percent }}%</h4>
+
+<div class="progress">
+    <div class="progress-bar" style="width: {{ percent }}%">
+        {{ percent }}%
+    </div>
+</div>
+
+<br>
+
+<h3>What I eat today</h3>
+
+<a href="{% url 'add_food' %}" class="btn btn-primary">
+    Add Food
+</a>
+
+<br><br>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Item</th>
+        <th>Calories</th>
+        <th>Action</th>
+    </tr>
+
+    {% for entry in entries %}
+    <tr>
+        <td>{{ entry.item_name }}</td>
+        <td>{{ entry.calories }}</td>
+        <td>
+            <form method="post" action="{% url 'delete_food' entry.id %}">
+                {% csrf_token %}
+                <button class="btn btn-danger" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="3">No food added.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Weight Guidelines</h3>
+
+<p>Lose Weight: {{ lose }} calories/day</p>
+<p>Keep Weight: {{ needed }} calories/day</p>
+<p>Gain Weight: {{ gain }} calories/day</p>
+
+<p>These are general guidelines, not medical advice.</p>
+
+{% endblock %}
+ -->

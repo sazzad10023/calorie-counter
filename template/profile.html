@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>My Details</h2>
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" name="name" class="form-control" value="{{ form.name.value|default:'' }}">
+                <div class="text-danger">{{ form.name.errors }}</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Age (years)</label>
+                <input type="number" name="age" class="form-control" value="{{ form.age.value|default:'' }}">
+                <div class="text-danger">{{ form.age.errors }}</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Gender</label>
+                <select name="gender" class="form-select">
+                    <option value="Male" {% if form.gender.value == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if form.gender.value == 'Female' %}selected{% endif %}>Female</option>
+                </select>
+                <div class="text-danger">{{ form.gender.errors }}</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Height (cm)</label>
+                <input type="number" step="any" name="height" class="form-control" value="{{ form.height.value|default:'' }}">
+                <div class="text-danger">{{ form.height.errors }}</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Weight (kg)</label>
+                <input type="number" step="any" name="weight" class="form-control" value="{{ form.weight.value|default:'' }}">
+                <div class="text-danger">{{ form.weight.errors }}</div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Activity level</label>
+                <select name="activity" class="form-select">
+                    <option value="1.2" {% if form.activity.value == '1.2' %}selected{% endif %}>Little or no exercise</option>
+                    <option value="1.375" {% if form.activity.value == '1.375' %}selected{% endif %}>Light exercise (1-3 days a week)</option>
+                    <option value="1.55" {% if form.activity.value == '1.55' %}selected{% endif %}>Moderate exercise (3-5 days a week)</option>
+                    <option value="1.725" {% if form.activity.value == '1.725' %}selected{% endif %}>Hard exercise (6-7 days a week)</option>
+                </select>
+                <div class="text-danger">{{ form.activity.errors }}</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
