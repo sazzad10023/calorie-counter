@@ -37,8 +37,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'CaloryCounter'
-    'CaloryCounter'
+    'CaloryCounter',
 ]
 
 MIDDLEWARE = [
@@ -128,3 +127,16 @@ MAILERS = {
     },
 }
 LOGIN_URL = '/login/'
+
+# --- Production overrides for Render deployment ---
+import os as _os
+SECRET_KEY = _os.environ.get("SECRET_KEY", SECRET_KEY)
+DEBUG = _os.environ.get("DEBUG", "False") == "True"
+ALLOWED_HOSTS = ["*"]
+_render_host = _os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+CSRF_TRUSTED_ORIGINS = [f"https://{_render_host}"] if _render_host else ["https://*.onrender.com"]
+if "whitenoise.middleware.WhiteNoiseMiddleware" not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {"default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+            "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"}}
